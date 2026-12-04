@@ -96,7 +96,7 @@ the baseline days are real. DMAs whose baseline rests on a single observed day c
 ## 7. Limitations (honest)
 
 * Baselines are mostly generated; the detection thresholds are tuned on the pack's patterns, not on real network data.
-* Very few `ground_truth_tag` rows (~10) – validation figures are indicative only.
+* Very few `ground_truth_tag` rows (5 in the starter data) – validation figures are indicative only.
 * The ML classifier is trained on simulated signatures; it supports, but does not replace, the transparent rules.
 * Landmark matching depends on gazetteer coverage; anything ambiguous goes to human review.
 * Report deduplication cannot know whether two different wordings came from different people; channel

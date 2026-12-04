@@ -16,3 +16,5 @@
 | POST | `/api/v1/fusion/run` | 25 | 60 | 8.3 | 2953.64 | 3052.16 | 3076.89 | 3126.75 | 0 (0.0%) |
 
 Method: see docs/LOAD_TEST.md.
+
+**Reading the results:** the operator read paths (`/queue`, `/explain`) stay under about 200 ms at p95 with 0 errors at 25 concurrent users. `POST /fusion/run` is a full recompute serialized by an engine lock on purpose, so its latency grows with concurrency. In production, recompute would be triggered by ingest, not by users.

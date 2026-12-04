@@ -40,4 +40,4 @@ the Grafana dashboard and the 14 System health page show request rate and p95 la
   throughput); in production, recompute is event-driven (on ingest), not user-driven.
 * A non-zero error rate is a finding to report, not to hide.
 
-The numbers are produced on your machine when you run the script; none are pre-filled in this repository.
+Results from the final run are in `docs/LOAD_TEST_RESULTS.md` (0 errors at 5, 10 and 25 concurrent users).

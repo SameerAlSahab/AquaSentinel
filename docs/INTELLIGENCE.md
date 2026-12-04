@@ -114,6 +114,6 @@ verification. With the pack's roster only **CREW-N1** (2 jobs) is dispatchable, 
 | Holdout injection self-test (BRD-005 leak onset, UTT-011 negative control) | Scenario `holdout`, then `validate` |
 | Synthetic hold-out accuracy of the classifier | model card (`/api/v1/system/health`) |
 
-Limitations: about 10 tagged rows exist, so agreement figures are indicative, not statistically meaningful.
+Limitations: 5 tagged rows exist in the starter data, so agreement figures are indicative, not statistically meaningful.
 Scenario D tags mark only the *primary* cause; a heat-tagged row that also carries the leak is accepted
 as `leak_and_surge`.
