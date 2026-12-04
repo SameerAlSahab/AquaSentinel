@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- /home/sameeralsahab/Desktop/AquaSentinel/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/sameeralsahab/Desktop/AquaSentinel
+plugins: anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_ingest.py::test_invalid_ingest_rejects_and_logs_all_rows PASSED [  4%]
+tests/test_ingest.py::test_history_is_extended_and_labelled_and_originals_unchanged PASSED [  9%]
+tests/test_ingest.py::test_null_literal_and_flag_split PASSED            [ 14%]
+tests/test_ingest.py::test_reapplying_a_scenario_is_idempotent PASSED    [ 19%]
+tests/test_ingest.py::test_language_detection_and_classification PASSED  [ 23%]
+tests/test_scenarios.py::test_baseline_gul_is_top_suspected_loss PASSED  [ 28%]
+tests/test_scenarios.py::test_scenario_a_billing_artifact_not_a_leak PASSED [ 33%]
+tests/test_scenarios.py::test_scenario_b_report_flood_is_verification_first PASSED [ 38%]
+tests/test_scenarios.py::test_scenario_c_stale_pressure_degraded_mode PASSED [ 42%]
+tests/test_scenarios.py::test_b_and_c_together_on_one_baseline PASSED    [ 47%]
+tests/test_scenarios.py::test_scenario_d_multi_cause PASSED              [ 52%]
+tests/test_scenarios.py::test_scenario_e_closure_audit_and_rank_refresh PASSED [ 57%]
+tests/test_workflow_resilience.py::test_case_full_workflow PASSED        [ 61%]
+tests/test_workflow_resilience.py::test_review_required_blocks_assignment_without_confirmation PASSED [ 66%]
+tests/test_workflow_resilience.py::test_busy_crew_needs_audited_override PASSED [ 71%]
+tests/test_workflow_resilience.py::test_one_role_down_fuses_remaining_roles PASSED [ 76%]
+tests/test_workflow_resilience.py::test_fusion_failure_uses_fallback_ranker PASSED [ 80%]
+tests/test_workflow_resilience.py::test_db_outage_serves_cached_snapshot_read_only PASSED [ 85%]
+tests/test_workflow_resilience.py::test_ground_truth_tag_is_not_a_ranking_feature PASSED [ 90%]
+tests/test_workflow_resilience.py::test_health_ready_metrics PASSED      [ 95%]
+tests/test_workflow_resilience.py::test_validation_endpoint_reads_tags_offline_only PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/sameeralsahab/Desktop/AquaSentinel/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 21 passed, 1 warning in 11.15s ========================

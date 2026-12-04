@@ -1,0 +1,6 @@
+tagged rows: 5 | rule accuracy 1.0 | model accuracy 1.0
+  DMA-DHN-003 2025-11-30T00:00:00Z tag=billing_batch_artifact   rule=billing_artifact  model=billing_artifact
+  DMA-GUL-014 2025-12-01T00:00:00Z tag=physical_leak_onset      rule=physical_leak     model=physical_leak
+  DMA-MDP-007 2025-11-29T00:00:00Z tag=heat_demand_surge        rule=demand_surge      model=demand_surge
+  DMA-MDP-007 2025-11-30T00:00:00Z tag=physical_leak_onset      rule=leak_and_surge    model=leak_and_surge
+  DMA-MDP-007 2025-12-01T00:00:00Z tag=physical_leak_onset      rule=leak_and_surge    model=leak_and_surge

@@ -1,0 +1,576 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 12169.0
+python_gc_objects_collected_total{generation="1"} 937.0
+python_gc_objects_collected_total{generation="2"} 49.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 139.0
+python_gc_collections_total{generation="1"} 12.0
+python_gc_collections_total{generation="2"} 1.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="14",patchlevel="10",version="3.14.10"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.147424768e+09
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.7709056e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79637685035e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 16.279999999999998
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 20.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1024.0
+# HELP aqs_http_requests_total HTTP requests
+# TYPE aqs_http_requests_total counter
+aqs_http_requests_total{method="GET",route="ui",status="200"} 14.0
+aqs_http_requests_total{method="GET",route="/api/v1/meta",status="200"} 549.0
+aqs_http_requests_total{method="GET",route="/api/v1/overview",status="200"} 16.0
+aqs_http_requests_total{method="GET",route="/api/v1/map",status="200"} 8.0
+aqs_http_requests_total{method="GET",route="/api/v1/queue",status="200"} 10.0
+aqs_http_requests_total{method="GET",route="/api/v1/explain/{dma_id}",status="200"} 8.0
+aqs_http_requests_total{method="GET",route="/api/v1/dmas",status="200"} 3.0
+aqs_http_requests_total{method="GET",route="/api/v1/dmas/{dma_id}",status="200"} 1.0
+aqs_http_requests_total{method="GET",route="/api/v1/temporal",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/nrw",status="200"} 3.0
+aqs_http_requests_total{method="GET",route="/api/v1/pressure",status="200"} 1.0
+aqs_http_requests_total{method="GET",route="/api/v1/reports/incidents",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/reports",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/cases",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/crews",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/audit",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/ingest/summary",status="200"} 3.0
+aqs_http_requests_total{method="GET",route="/api/v1/ingest/rejections",status="200"} 4.0
+aqs_http_requests_total{method="GET",route="/api/v1/ingest/batches",status="200"} 3.0
+aqs_http_requests_total{method="GET",route="/api/v1/system/health",status="200"} 3.0
+aqs_http_requests_total{method="GET",route="/api/v1/system/logs",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/api/v1/scenarios",status="200"} 7.0
+aqs_http_requests_total{method="POST",route="/api/v1/scenarios/{sid}/apply",status="200"} 5.0
+aqs_http_requests_total{method="POST",route="/api/v1/scenarios/reset",status="200"} 5.0
+aqs_http_requests_total{method="GET",route="/api/v1/validation",status="200"} 2.0
+aqs_http_requests_total{method="GET",route="/metrics",status="200"} 1.0
+aqs_http_requests_total{method="GET",route="/api/v1/audit/export.csv",status="200"} 1.0
+aqs_http_requests_total{method="GET",route="/ready",status="200"} 1.0
+# HELP aqs_http_requests_created HTTP requests
+# TYPE aqs_http_requests_created gauge
+aqs_http_requests_created{method="GET",route="ui",status="200"} 1.7963768710097096e+09
+aqs_http_requests_created{method="GET",route="/api/v1/meta",status="200"} 1.796376875275002e+09
+aqs_http_requests_created{method="GET",route="/api/v1/overview",status="200"} 1.796376875284759e+09
+aqs_http_requests_created{method="GET",route="/api/v1/map",status="200"} 1.796376882413307e+09
+aqs_http_requests_created{method="GET",route="/api/v1/queue",status="200"} 1.7963777114143414e+09
+aqs_http_requests_created{method="GET",route="/api/v1/explain/{dma_id}",status="200"} 1.7963777339023387e+09
+aqs_http_requests_created{method="GET",route="/api/v1/dmas",status="200"} 1.7963778904281988e+09
+aqs_http_requests_created{method="GET",route="/api/v1/dmas/{dma_id}",status="200"} 1.7963779358664875e+09
+aqs_http_requests_created{method="GET",route="/api/v1/temporal",status="200"} 1.7963780032579806e+09
+aqs_http_requests_created{method="GET",route="/api/v1/nrw",status="200"} 1.7963780255660133e+09
+aqs_http_requests_created{method="GET",route="/api/v1/pressure",status="200"} 1.7963780611574774e+09
+aqs_http_requests_created{method="GET",route="/api/v1/reports/incidents",status="200"} 1.7963781360545647e+09
+aqs_http_requests_created{method="GET",route="/api/v1/reports",status="200"} 1.7963781360552323e+09
+aqs_http_requests_created{method="GET",route="/api/v1/cases",status="200"} 1.7963781661021066e+09
+aqs_http_requests_created{method="GET",route="/api/v1/crews",status="200"} 1.7963781763490703e+09
+aqs_http_requests_created{method="GET",route="/api/v1/audit",status="200"} 1.796378205571461e+09
+aqs_http_requests_created{method="GET",route="/api/v1/ingest/summary",status="200"} 1.7963782123242307e+09
+aqs_http_requests_created{method="GET",route="/api/v1/ingest/rejections",status="200"} 1.7963782123256636e+09
+aqs_http_requests_created{method="GET",route="/api/v1/ingest/batches",status="200"} 1.796378212327172e+09
+aqs_http_requests_created{method="GET",route="/api/v1/system/health",status="200"} 1.7963782137233257e+09
+aqs_http_requests_created{method="GET",route="/api/v1/system/logs",status="200"} 1.7963782137238157e+09
+aqs_http_requests_created{method="GET",route="/api/v1/scenarios",status="200"} 1.796378223756654e+09
+aqs_http_requests_created{method="POST",route="/api/v1/scenarios/{sid}/apply",status="200"} 1.7963814379674463e+09
+aqs_http_requests_created{method="POST",route="/api/v1/scenarios/reset",status="200"} 1.7963840151360571e+09
+aqs_http_requests_created{method="GET",route="/api/v1/validation",status="200"} 1.79638458378104e+09
+aqs_http_requests_created{method="GET",route="/metrics",status="200"} 1.7963845838212726e+09
+aqs_http_requests_created{method="GET",route="/api/v1/audit/export.csv",status="200"} 1.796384583857083e+09
+aqs_http_requests_created{method="GET",route="/ready",status="200"} 1.7963847271523485e+09
+# HELP aqs_http_request_duration_seconds HTTP request latency
+# TYPE aqs_http_request_duration_seconds histogram
+aqs_http_request_duration_seconds_bucket{le="0.005",route="ui"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="ui"} 13.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="ui"} 14.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="ui"} 14.0
+aqs_http_request_duration_seconds_count{route="ui"} 14.0
+aqs_http_request_duration_seconds_sum{route="ui"} 0.0717943119998381
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_count{route="/api/v1/meta"} 549.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/meta"} 0.42747712299569685
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_count{route="/api/v1/overview"} 16.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/overview"} 0.03047142699415417
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_count{route="/api/v1/map"} 8.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/map"} 0.011946550001084688
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_count{route="/api/v1/queue"} 10.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/queue"} 0.01640501200017752
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_count{route="/api/v1/explain/{dma_id}"} 8.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/explain/{dma_id}"} 0.01196395900205971
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_count{route="/api/v1/dmas"} 3.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/dmas"} 0.005212702999415342
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_count{route="/api/v1/dmas/{dma_id}"} 1.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/dmas/{dma_id}"} 0.0019895129998985794
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/temporal"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/temporal"} 0.0038483719999931054
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_count{route="/api/v1/nrw"} 3.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/nrw"} 0.006936976001270523
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_count{route="/api/v1/pressure"} 1.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/pressure"} 0.0015183719997367007
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/reports/incidents"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/reports/incidents"} 0.004449242999726266
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/reports"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/reports"} 0.0052847679999104
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/cases"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/cases"} 0.0033062109996535582
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/crews"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/crews"} 0.0029269879996718373
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/audit"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/audit"} 0.003543474999787577
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/ingest/summary"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_count{route="/api/v1/ingest/summary"} 3.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/ingest/summary"} 0.01350401599847828
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_count{route="/api/v1/ingest/rejections"} 4.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/ingest/rejections"} 0.014676418998533336
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/ingest/batches"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_count{route="/api/v1/ingest/batches"} 3.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/ingest/batches"} 0.015113763999579533
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_count{route="/api/v1/system/health"} 3.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/system/health"} 0.008870121997460956
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/system/logs"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/system/logs"} 0.005989903000227059
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_count{route="/api/v1/scenarios"} 7.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/scenarios"} 0.008073196999248466
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/scenarios/{sid}/apply"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/scenarios/{sid}/apply"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/scenarios/{sid}/apply"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/scenarios/{sid}/apply"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/scenarios/{sid}/apply"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_count{route="/api/v1/scenarios/{sid}/apply"} 5.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/scenarios/{sid}/apply"} 0.6465497259996482
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/scenarios/reset"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/scenarios/reset"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/scenarios/reset"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/scenarios/reset"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/scenarios/reset"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_count{route="/api/v1/scenarios/reset"} 5.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/scenarios/reset"} 0.8976838780035905
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/validation"} 0.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/validation"} 2.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/validation"} 2.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/validation"} 2.0
+aqs_http_request_duration_seconds_count{route="/api/v1/validation"} 2.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/validation"} 3.1312667570018675
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/metrics"} 0.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/metrics"} 1.0
+aqs_http_request_duration_seconds_count{route="/metrics"} 1.0
+aqs_http_request_duration_seconds_sum{route="/metrics"} 0.0053302430005715
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_count{route="/api/v1/audit/export.csv"} 1.0
+aqs_http_request_duration_seconds_sum{route="/api/v1/audit/export.csv"} 0.002133395999408094
+aqs_http_request_duration_seconds_bucket{le="0.005",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.01",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.025",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.05",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.1",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.25",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="0.5",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="1.0",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="2.5",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="5.0",route="/ready"} 1.0
+aqs_http_request_duration_seconds_bucket{le="+Inf",route="/ready"} 1.0
+aqs_http_request_duration_seconds_count{route="/ready"} 1.0
+aqs_http_request_duration_seconds_sum{route="/ready"} 0.001179380999019486
+# HELP aqs_http_request_duration_seconds_created HTTP request latency
+# TYPE aqs_http_request_duration_seconds_created gauge
+aqs_http_request_duration_seconds_created{route="ui"} 1.7963768710097382e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/meta"} 1.7963768752750251e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/overview"} 1.7963768752848065e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/map"} 1.7963768824133427e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/queue"} 1.7963777114143753e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/explain/{dma_id}"} 1.7963777339023635e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/dmas"} 1.7963778904282362e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/dmas/{dma_id}"} 1.7963779358665142e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/temporal"} 1.7963780032580218e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/nrw"} 1.7963780255660548e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/pressure"} 1.7963780611575186e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/reports/incidents"} 1.796378136054591e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/reports"} 1.7963781360552688e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/cases"} 1.7963781661021342e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/crews"} 1.796378176349109e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/audit"} 1.7963782055714908e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/ingest/summary"} 1.7963782123242636e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/ingest/rejections"} 1.7963782123257039e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/ingest/batches"} 1.7963782123272107e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/system/health"} 1.7963782137233577e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/system/logs"} 1.796378213723848e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/scenarios"} 1.7963782237566805e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/scenarios/{sid}/apply"} 1.7963814379674716e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/scenarios/reset"} 1.7963840151360834e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/validation"} 1.7963845837810674e+09
+aqs_http_request_duration_seconds_created{route="/metrics"} 1.7963845838212938e+09
+aqs_http_request_duration_seconds_created{route="/api/v1/audit/export.csv"} 1.7963845838571186e+09
+aqs_http_request_duration_seconds_created{route="/ready"} 1.7963847271523747e+09
+# HELP aqs_ingest_rows_total Ingested rows by outcome
+# TYPE aqs_ingest_rows_total counter
+aqs_ingest_rows_total{entity="dma_master",outcome="accepted"} 48.0
+aqs_ingest_rows_total{entity="landmark_gazetteer",outcome="accepted"} 48.0
+aqs_ingest_rows_total{entity="critical_sites",outcome="accepted"} 30.0
+aqs_ingest_rows_total{entity="crews",outcome="accepted"} 30.0
+aqs_ingest_rows_total{entity="dma_metrics",outcome="accepted"} 1448.0
+aqs_ingest_rows_total{entity="citizen_reports",outcome="accepted"} 40.0
+aqs_ingest_rows_total{entity="work_orders",outcome="accepted"} 24.0
+aqs_ingest_rows_total{entity="pressure_events",outcome="accepted"} 18.0
+aqs_ingest_rows_total{entity="citizen_reports",outcome="duplicate"} 20.0
+aqs_ingest_rows_total{entity="dma_metrics",outcome="duplicate"} 2.0
+# HELP aqs_ingest_rows_created Ingested rows by outcome
+# TYPE aqs_ingest_rows_created gauge
+aqs_ingest_rows_created{entity="dma_master",outcome="accepted"} 1.7963768538190734e+09
+aqs_ingest_rows_created{entity="landmark_gazetteer",outcome="accepted"} 1.7963768538213508e+09
+aqs_ingest_rows_created{entity="critical_sites",outcome="accepted"} 1.7963768538233912e+09
+aqs_ingest_rows_created{entity="crews",outcome="accepted"} 1.7963768538249106e+09
+aqs_ingest_rows_created{entity="dma_metrics",outcome="accepted"} 1.7963768538272636e+09
+aqs_ingest_rows_created{entity="citizen_reports",outcome="accepted"} 1.7963768538318365e+09
+aqs_ingest_rows_created{entity="work_orders",outcome="accepted"} 1.7963768538341858e+09
+aqs_ingest_rows_created{entity="pressure_events",outcome="accepted"} 1.7963768538356106e+09
+aqs_ingest_rows_created{entity="citizen_reports",outcome="duplicate"} 1.7963816557169642e+09
+aqs_ingest_rows_created{entity="dma_metrics",outcome="duplicate"} 1.7963816557196693e+09
+# HELP aqs_fusion_runs_total Fusion runs
+# TYPE aqs_fusion_runs_total counter
+aqs_fusion_runs_total{mode="normal",trigger="startup"} 1.0
+aqs_fusion_runs_total{mode="normal",trigger="scenario"} 10.0
+# HELP aqs_fusion_runs_created Fusion runs
+# TYPE aqs_fusion_runs_created gauge
+aqs_fusion_runs_created{mode="normal",trigger="startup"} 1.7963768540146263e+09
+aqs_fusion_runs_created{mode="normal",trigger="scenario"} 1.7963814379622395e+09
+# HELP aqs_fusion_duration_seconds Fusion pipeline duration
+# TYPE aqs_fusion_duration_seconds histogram
+aqs_fusion_duration_seconds_bucket{le="0.01"} 0.0
+aqs_fusion_duration_seconds_bucket{le="0.025"} 0.0
+aqs_fusion_duration_seconds_bucket{le="0.05"} 0.0
+aqs_fusion_duration_seconds_bucket{le="0.1"} 0.0
+aqs_fusion_duration_seconds_bucket{le="0.25"} 11.0
+aqs_fusion_duration_seconds_bucket{le="0.5"} 11.0
+aqs_fusion_duration_seconds_bucket{le="1.0"} 11.0
+aqs_fusion_duration_seconds_bucket{le="2.0"} 11.0
+aqs_fusion_duration_seconds_bucket{le="5.0"} 11.0
+aqs_fusion_duration_seconds_bucket{le="+Inf"} 11.0
+aqs_fusion_duration_seconds_count 11.0
+aqs_fusion_duration_seconds_sum 1.2990703920013402
+# HELP aqs_fusion_duration_seconds_created Fusion pipeline duration
+# TYPE aqs_fusion_duration_seconds_created gauge
+aqs_fusion_duration_seconds_created 1.796376851680678e+09
+# HELP aqs_role_failures_total Intelligence role failures
+# TYPE aqs_role_failures_total counter
+# HELP aqs_role_up Intelligence role availability (1 up / 0 down)
+# TYPE aqs_role_up gauge
+aqs_role_up{role="model"} 1.0
+aqs_role_up{role="temporal"} 1.0
+aqs_role_up{role="hydraulic"} 1.0
+aqs_role_up{role="reports"} 1.0
+aqs_role_up{role="impact"} 1.0
+aqs_role_up{role="fusion"} 1.0
+# HELP aqs_case_transitions_total Case workflow transitions
+# TYPE aqs_case_transitions_total counter
+aqs_case_transitions_total{action="detected"} 14.0
+# HELP aqs_case_transitions_created Case workflow transitions
+# TYPE aqs_case_transitions_created gauge
+aqs_case_transitions_created{action="detected"} 1.7963768540137932e+09
+# HELP aqs_queue_active_items Queue items in an action lane
+# TYPE aqs_queue_active_items gauge
+aqs_queue_active_items 2.0
+# HELP aqs_review_required_items Queue items flagged review_required
+# TYPE aqs_review_required_items gauge
+aqs_review_required_items 1.0
+# HELP aqs_degraded_dmas DMAs in degraded (stale/offline data) mode
+# TYPE aqs_degraded_dmas gauge
+aqs_degraded_dmas 0.0
+# HELP aqs_scenarios_applied_total Scenario replays
+# TYPE aqs_scenarios_applied_total counter
+aqs_scenarios_applied_total{scenario="B"} 3.0
+aqs_scenarios_applied_total{scenario="A"} 1.0
+aqs_scenarios_applied_total{scenario="C"} 1.0
+# HELP aqs_scenarios_applied_created Scenario replays
+# TYPE aqs_scenarios_applied_created gauge
+aqs_scenarios_applied_created{scenario="B"} 1.7963814378447201e+09
+aqs_scenarios_applied_created{scenario="A"} 1.7963816574297335e+09
+aqs_scenarios_applied_created{scenario="C"} 1.7963842265915504e+09

@@ -15,7 +15,7 @@ investigation work under crew limits, supports human-owned cases with a full aud
 Prerequisites: Docker Desktop (or Docker Engine) with Compose v2. CPU only; ~1 GB RAM.
 
 ```bash
-cd neurahack-water-command
+cd AquaSentinel
 docker compose up --build          # app on http://localhost:8000
 ```
 
