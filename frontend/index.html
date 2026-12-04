@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AquaSentinel Command – Water Loss & Leak Prioritization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AS</div>
+        <div>
+          <div class="brand-name">AquaSentinel</div>
+          <div class="brand-sub">NRW &amp; Leak Command · NeuraHack 2026</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <header class="topbar">
+      <div class="title" id="page-title">Executive Dashboard</div>
+      <div class="spacer"></div>
+      <span class="pill" id="pill-ingest"><span class="dot"></span><span>ingest</span></span>
+      <span class="pill" id="pill-mode"><span class="dot"></span><span>fusion</span></span>
+      <div class="clock">
+        <span class="k">Data clock (UTC)</span>
+        <span class="v" id="clock-utc">—</span>
+      </div>
+      <div class="clock">
+        <span class="k">Local (BST, UTC+6)</span>
+        <span class="v" id="clock-local">—</span>
+      </div>
+      <button class="icon-btn" id="btn-refresh" title="Re-run fusion now">⟳ Re-run</button>
+      <button class="icon-btn" id="btn-settings" title="Operator identity &amp; token">⚙</button>
+    </header>
+
+    <div class="banners" id="banners"></div>
+    <main class="content" id="content"><div class="loading">Loading command platform…</div></main>
+  </div>
+
+  <div class="drawer-back" id="drawer-back"></div>
+  <aside class="drawer" id="drawer" aria-label="AI explanation panel"></aside>
+  <div class="modal-back" id="modal-back"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#47566d"/>
+    </marker>
+    <style>
+      .lane { fill: #f4f7fb; stroke: #d6dee9; }
+      .box { fill: #ffffff; stroke: #9fb2c8; stroke-width: 1.2; rx: 8; }
+      .role { fill: #eaf3ff; stroke: #338ced; stroke-width: 1.4; }
+      .fusion { fill: #fff3e8; stroke: #e76624; stroke-width: 1.6; }
+      .app { fill: #e9f8f3; stroke: #00a888; stroke-width: 1.4; }
+      .mon { fill: #f3efff; stroke: #6a4ce2; stroke-width: 1.4; }
+      .t { font-size: 13px; fill: #191919; font-weight: 600; }
+      .s { font-size: 11px; fill: #4a5568; }
+      .h { font-size: 12px; fill: #666; font-weight: 700; letter-spacing: 1.2px; }
+      .ln { stroke: #47566d; stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#191919">AquaSentinel Command – architecture (ingest → roles → fusion → app → monitoring)</text>
+
+  <!-- lanes -->
+  <rect class="lane" x="20" y="56" width="210" height="680" rx="10"/>
+  <rect class="lane" x="250" y="56" width="300" height="680" rx="10"/>
+  <rect class="lane" x="570" y="56" width="260" height="680" rx="10"/>
+  <rect class="lane" x="850" y="56" width="330" height="680" rx="10"/>
+  <text class="h" x="36" y="80">1 · INGEST</text>
+  <text class="h" x="266" y="80">2 · INTELLIGENCE ROLES</text>
+  <text class="h" x="586" y="80">3 · FUSION &amp; RANKING</text>
+  <text class="h" x="866" y="80">4 · APP · 5 · MONITORING</text>
+
+  <!-- ingest -->
+  <rect class="box" x="36" y="96" width="178" height="96"/>
+  <text class="t" x="48" y="118">Data_Pack</text>
+  <text class="s" x="48" y="136">samples/*.csv, geojson</text>
+  <text class="s" x="48" y="152">scenarios A–E (CSV/JSON)</text>
+  <text class="s" x="48" y="168">schemas/*.schema.json</text>
+  <text class="s" x="48" y="184">CSV upload · CLI · API</text>
+
+  <rect class="box" x="36" y="212" width="178" height="118"/>
+  <text class="t" x="48" y="234">Validate &amp; clean</text>
+  <text class="s" x="48" y="252">type coercion, null literals</text>
+  <text class="s" x="48" y="268">JSON-schema (2020-12)</text>
+  <text class="s" x="48" y="284">DMA / time / plausibility</text>
+  <text class="s" x="48" y="300">dedup: identical → skip</text>
+  <text class="s" x="48" y="316">conflict → reject + log</text>
+
+  <rect class="box" x="36" y="350" width="178" height="86"/>
+  <text class="t" x="48" y="372">History generator</text>
+  <text class="s" x="48" y="390">28 d per DMA, seeded</text>
+  <text class="s" x="48" y="406">origin = generated</text>
+  <text class="s" x="48" y="422">originals never changed</text>
+
+  <rect class="box" x="36" y="456" width="178" height="118"/>
+  <text class="t" x="48" y="478">SQLite (WAL)</text>
+  <text class="s" x="48" y="496">metrics · reports · WOs</text>
+  <text class="s" x="48" y="512">pressure · sensor status</text>
+  <text class="s" x="48" y="528">flag overlays (values kept)</text>
+  <text class="s" x="48" y="544">cases · audit_log (append)</text>
+  <text class="s" x="48" y="560">ingest batches/rejections</text>
+
+  <rect class="box" x="36" y="594" width="178" height="62"/>
+  <text class="t" x="48" y="616">Replay clock</text>
+  <text class="s" x="48" y="634">= latest ingested event</text>
+  <text class="s" x="48" y="650">(UTC; UI shows BST)</text>
+
+  <!-- roles -->
+  <rect class="role" x="266" y="96" width="268" height="130" rx="8"/>
+  <text class="t" x="278" y="118">Role 1 · Temporal / NRW anomaly</text>
+  <text class="s" x="278" y="138">robust 28-d baseline (median/MAD), z-scores</text>
+  <text class="s" x="278" y="154">CUSUM night-flow drift + onset</text>
+  <text class="s" x="278" y="170">signature rules: billing / surge / leak</text>
+  <text class="s" x="278" y="186">RandomForest pattern classifier</text>
+  <text class="s" x="278" y="202">NRW band (loss balance, night flow × NDF)</text>
+  <text class="s" x="278" y="218">→ physical score + reliability</text>
+
+  <rect class="role" x="266" y="242" width="268" height="112" rx="8"/>
+  <text class="t" x="278" y="264">Role 2 · Hydraulic / pressure</text>
+  <text class="s" x="278" y="284">event severity × recency × kPa deficit</text>
+  <text class="s" x="278" y="300">work-order age / type stress</text>
+  <text class="s" x="278" y="316">feed freshness: live / stale / offline</text>
+  <text class="s" x="278" y="332">frozen evidence on stale feeds</text>
+  <text class="s" x="278" y="348">→ hydraulic score + reliability</text>
+
+  <rect class="role" x="266" y="370" width="268" height="140" rx="8"/>
+  <text class="t" x="278" y="392">Role 3 · Citizen reports NLP</text>
+  <text class="s" x="278" y="412">BN / EN / Banglish normalisation</text>
+  <text class="s" x="278" y="428">language check, concepts, category</text>
+  <text class="s" x="278" y="444">gazetteer landmark → DMA (+ ambiguity)</text>
+  <text class="s" x="278" y="460">TF-IDF char n-gram + concept Jaccard</text>
+  <text class="s" x="278" y="476">union-find incidents, Poisson burst</text>
+  <text class="s" x="278" y="492">reposts down-weighted</text>
+  <text class="s" x="278" y="506">→ report score + reliability</text>
+
+  <rect class="role" x="266" y="526" width="268" height="96" rx="8"/>
+  <text class="t" x="278" y="548">Role 4 · Impact ranker</text>
+  <text class="s" x="278" y="568">critical sites × distance, population</text>
+  <text class="s" x="278" y="584">NRW volume, SLA urgency</text>
+  <text class="s" x="278" y="600">→ impact + urgency</text>
+
+  <rect class="box" x="266" y="638" width="268" height="80" rx="8"/>
+  <text class="t" x="278" y="660">Explanation (template, EN + বাংলা)</text>
+  <text class="s" x="278" y="680">bound to stored evidence fields</text>
+  <text class="s" x="278" y="696">no generative model, no invented readings</text>
+
+  <!-- fusion -->
+  <rect class="fusion" x="586" y="96" width="228" height="250" rx="8"/>
+  <text class="t" x="598" y="118">Fusion policy layer</text>
+  <text class="s" x="598" y="138">log-odds evidence fusion</text>
+  <text class="s" x="598" y="154">reliability-weighted contributions</text>
+  <text class="s" x="598" y="170">asymmetries (no reports ≠ no leak)</text>
+  <text class="s" x="598" y="190">Policies P1–P13:</text>
+  <text class="s" x="598" y="206">P1 reports vs flat SCADA → verify</text>
+  <text class="s" x="598" y="222">P4 billing artifact · P6 multi-cause</text>
+  <text class="s" x="598" y="238">P7 degraded data · P8 role down</text>
+  <text class="s" x="598" y="254">P9 model fallback · P10 high impact</text>
+  <text class="s" x="598" y="274">→ p(loss), lane, confidence,</text>
+  <text class="s" x="598" y="290">   review_required, caveats</text>
+  <text class="s" x="598" y="310">→ priority = Σ weight × factor</text>
+  <text class="s" x="598" y="330">   (factors exposed in the API/UI)</text>
+
+  <rect class="fusion" x="586" y="362" width="228" height="104" rx="8"/>
+  <text class="t" x="598" y="384">Crew allocation</text>
+  <text class="s" x="598" y="404">Hungarian assignment over</text>
+  <text class="s" x="598" y="420">capacity slots × compatibility</text>
+  <text class="s" x="598" y="436">suggestion only – no auto-dispatch</text>
+  <text class="s" x="598" y="452">no excavation before verification</text>
+
+  <rect class="fusion" x="586" y="482" width="228" height="92" rx="8"/>
+  <text class="t" x="598" y="504">Fallback ranker</text>
+  <text class="s" x="598" y="524">used if fusion fails</text>
+  <text class="s" x="598" y="540">transparent rules, all items</text>
+  <text class="s" x="598" y="556">review_required, conf 0.30</text>
+
+  <rect class="fusion" x="586" y="590" width="228" height="96" rx="8"/>
+  <text class="t" x="598" y="612">Engine snapshot cache</text>
+  <text class="s" x="598" y="632">ranked queue + evidence</text>
+  <text class="s" x="598" y="648">persisted in fusion_runs</text>
+  <text class="s" x="598" y="664">served read-only if DB down</text>
+
+  <!-- app -->
+  <rect class="app" x="866" y="96" width="298" height="96" rx="8"/>
+  <text class="t" x="878" y="118">FastAPI /api/v1 (single worker)</text>
+  <text class="s" x="878" y="138">queue · explain · DMAs · map · reports</text>
+  <text class="s" x="878" y="154">cases/actions · audit · ingest · scenarios</text>
+  <text class="s" x="878" y="170">system/faults · validation · fusion/run</text>
+  <text class="s" x="878" y="186">optional X-Admin-Token on writes</text>
+
+  <rect class="app" x="866" y="208" width="298" height="128" rx="8"/>
+  <text class="t" x="878" y="230">Operator UI (18 views)</text>
+  <text class="s" x="878" y="250">dashboard · risk · queue · map</text>
+  <text class="s" x="878" y="266">DMA · leak · NRW · pressure · reports</text>
+  <text class="s" x="878" y="282">duplicates · AI explanation panel</text>
+  <text class="s" x="878" y="298">cases · assignment · crews · audit</text>
+  <text class="s" x="878" y="314">ingest · system health · scenarios</text>
+  <text class="s" x="878" y="330">degraded-mode banners per DMA</text>
+
+  <rect class="app" x="866" y="352" width="298" height="104" rx="8"/>
+  <text class="t" x="878" y="374">Case workflow (human-owned)</text>
+  <text class="s" x="878" y="394">Detect → Explain → Prioritize → Assign</text>
+  <text class="s" x="878" y="410">→ Acknowledge → Investigate → Resolve/Escalate</text>
+  <text class="s" x="878" y="426">review gate · capacity override audited</text>
+  <text class="s" x="878" y="442">WO merge by wo_id (Scenario E)</text>
+
+  <rect class="mon" x="866" y="474" width="298" height="120" rx="8"/>
+  <text class="t" x="878" y="496">Observability</text>
+  <text class="s" x="878" y="516">/health · /ready · /metrics (Prometheus)</text>
+  <text class="s" x="878" y="532">JSON logs, PII redaction (var/logs)</text>
+  <text class="s" x="878" y="548">fusion.run / fusion.conflict / ingest.* /</text>
+  <text class="s" x="878" y="564">audit.* / role.* events</text>
+  <text class="s" x="878" y="580">Prometheus + Grafana (compose profile)</text>
+
+  <rect class="mon" x="866" y="610" width="298" height="96" rx="8"/>
+  <text class="t" x="878" y="632">Resilience &amp; testing</text>
+  <text class="s" x="878" y="652">fault switches: role / model / fusion / DB</text>
+  <text class="s" x="878" y="668">pytest (ingest, A–E, workflow, faults)</text>
+  <text class="s" x="878" y="684">loadtest.py → latency / error report</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M125,192 L125,212"/>
+  <path class="ln" d="M125,330 L125,350"/>
+  <path class="ln" d="M125,436 L125,456"/>
+  <path class="ln" d="M214,500 C240,500 240,160 266,160"/>
+  <path class="ln" d="M214,510 C245,510 245,298 266,298"/>
+  <path class="ln" d="M214,520 C248,520 248,440 266,440"/>
+  <path class="ln" d="M214,530 C250,530 250,574 266,574"/>
+  <path class="ln" d="M534,160 L586,180"/>
+  <path class="ln" d="M534,298 L586,220"/>
+  <path class="ln" d="M534,440 L586,260"/>
+  <path class="ln" d="M534,574 L586,300"/>
+  <path class="ln" d="M700,346 L700,362"/>
+  <path class="ln dash" d="M700,466 L700,482"/>
+  <path class="ln" d="M700,574 L700,590"/>
+  <path class="ln" d="M814,638 C840,638 840,144 866,144"/>
+  <path class="ln" d="M534,678 C560,678 560,700 586,686"/>
+  <path class="ln" d="M1015,192 L1015,208"/>
+  <path class="ln" d="M1015,336 L1015,352"/>
+  <path class="ln dash" d="M866,420 C820,420 230,640 214,560"/>
+  <path class="ln dash" d="M1015,456 L1015,474"/>
+</svg>

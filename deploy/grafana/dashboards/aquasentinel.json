@@ -1,0 +1,77 @@
+{
+  "uid": "aquasentinel-ops",
+  "title": "AquaSentinel – Platform Observability",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "tags": ["aquasentinel", "neurahack"],
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Queue: action items",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "aqs_queue_active_items" }]
+    },
+    {
+      "id": 2, "type": "stat", "title": "Review required",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "aqs_review_required_items" }]
+    },
+    {
+      "id": 3, "type": "stat", "title": "Degraded DMAs (stale/offline data)",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "aqs_degraded_dmas" }]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Intelligence roles up",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "aqs_role_up", "legendFormat": "{{role}}" }]
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Request rate by route (req/s)",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "sum by (route) (rate(aqs_http_requests_total[1m]))", "legendFormat": "{{route}}" }]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "p95 latency by route (s)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(aqs_http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{route}}" }]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "5xx errors (req/s)",
+      "gridPos": { "x": 0, "y": 12, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "sum(rate(aqs_http_requests_total{status=~\"5..\"}[1m]))", "legendFormat": "5xx" }]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Ingest rows by outcome (15 min)",
+      "gridPos": { "x": 8, "y": 12, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "sum by (outcome) (increase(aqs_ingest_rows_total[15m]))", "legendFormat": "{{outcome}}" }]
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "Fusion duration p95 (s)",
+      "gridPos": { "x": 16, "y": 12, "w": 8, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le) (rate(aqs_fusion_duration_seconds_bucket[5m])))", "legendFormat": "fusion p95" }]
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "Case transitions (1 h)",
+      "gridPos": { "x": 0, "y": 19, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "sum by (action) (increase(aqs_case_transitions_total[1h]))", "legendFormat": "{{action}}" }]
+    },
+    {
+      "id": 11, "type": "timeseries", "title": "Role failures (15 min)",
+      "gridPos": { "x": 12, "y": 19, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "aqs-prom" },
+      "targets": [{ "refId": "A", "expr": "sum by (role) (increase(aqs_role_failures_total[15m]))", "legendFormat": "{{role}}" }]
+    }
+  ]
+}
