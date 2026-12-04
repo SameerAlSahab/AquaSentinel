@@ -1,49 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AquaSentinel Command – Water Loss & Leak Prioritization</title>
+  <title>AquaSentinel – water loss &amp; leak control room</title>
+  <script>
+    // apply the saved theme before first paint (no flash)
+    try { var t = localStorage.getItem('aqs_theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" />
   <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">AS</div>
-        <div>
-          <div class="brand-name">AquaSentinel</div>
-          <div class="brand-sub">NRW &amp; Leak Command · NeuraHack 2026</div>
-        </div>
+        <div class="brand-name">AquaSentinel</div>
+        <div class="brand-sub">water loss &amp; leak control room</div>
       </div>
-      <nav class="nav" id="nav"></nav>
+      <nav class="nav" id="nav" aria-label="Main menu"></nav>
     </aside>
 
     <header class="topbar">
-      <div class="title" id="page-title">Executive Dashboard</div>
+      <div class="title" id="page-title">Overview</div>
       <div class="spacer"></div>
-      <span class="pill" id="pill-ingest"><span class="dot"></span><span>ingest</span></span>
-      <span class="pill" id="pill-mode"><span class="dot"></span><span>fusion</span></span>
-      <div class="clock">
-        <span class="k">Data clock (UTC)</span>
-        <span class="v" id="clock-utc">—</span>
+      <span class="pill" id="pill-data" title="Are all data feeds arriving on time?">■ data: …</span>
+      <span class="pill" id="pill-rank" title="Is the main ranking running normally?">■ ranking: …</span>
+      <div class="clock" title="The time of the newest reading the system has seen">
+        <span class="k">Data time (UTC)</span><span class="v" id="clock-utc">—</span>
       </div>
-      <div class="clock">
-        <span class="k">Local (BST, UTC+6)</span>
-        <span class="v" id="clock-local">—</span>
+      <div class="clock" title="Same moment in Dhaka (UTC+6)">
+        <span class="k">Dhaka time</span><span class="v" id="clock-local">—</span>
       </div>
-      <button class="icon-btn" id="btn-refresh" title="Re-run fusion now">⟳ Re-run</button>
-      <button class="icon-btn" id="btn-settings" title="Operator identity &amp; token">⚙</button>
+      <button class="btn" id="btn-refresh" title="Run all checks again and re-rank">Recalculate</button>
+      <button class="btn" id="btn-theme" title="Switch light / dark">Light</button>
+      <button class="btn" id="btn-me" title="Your name and role for the audit log">Me</button>
     </header>
 
     <div class="banners" id="banners"></div>
-    <main class="content" id="content"><div class="loading">Loading command platform…</div></main>
+    <main class="content" id="content"><div class="loading">Loading</div></main>
   </div>
 
   <div class="drawer-back" id="drawer-back"></div>
-  <aside class="drawer" id="drawer" aria-label="AI explanation panel"></aside>
+  <aside class="drawer" id="drawer" aria-label="Why this rank"></aside>
   <div class="modal-back" id="modal-back"></div>
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
   <div class="toasts" id="toasts"></div>

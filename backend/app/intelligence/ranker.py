@@ -135,9 +135,9 @@ def fallback_rank(snap, T: dict | None, R: dict | None, I: dict | None, reason: 
         queue.append({
             "dma_id": dma_id, "dma_name": dma.get("name"), "zone_code": dma.get("zone_code"), "rank": None,
             "priority_score": round(score, 1), "priority_base": round(score, 1), "lane": lane,
-            "lane_label": f"FALLBACK – {lane}", "lane_multiplier": 1.0, "is_action": lane != "monitor",
-            "headline": f"Fallback ranker (fusion unavailable): night flow {nf_uplift * 100:+.0f}%, "
-                        f"{reports_24h} hinted reports/24 h",
+            "lane_label": f"Backup ranking – {lane.replace('_', ' ')}", "lane_multiplier": 1.0, "is_action": lane != "monitor",
+            "headline": f"Backup ranking (main ranking is off): night flow {nf_uplift * 100:+.0f}%, "
+                        f"{reports_24h} complaint(s) with an area hint in 24 h",
             "pattern": "unknown", "pattern_label": "Fallback rules", "risk_score": None,
             "physical_loss_probability": None, "service_disruption": None, "log_odds": None,
             "confidence": 0.3, "confidence_band": "Low", "review_required": True,

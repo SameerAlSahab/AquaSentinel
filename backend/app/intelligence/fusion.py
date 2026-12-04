@@ -40,13 +40,13 @@ FACTOR_LABELS = {
 }
 LANE_MULTIPLIER = {"artifact": 0.6, "watch": 0.85, "monitor": 0.7}
 LANE_LABEL = {
-    "investigate": "Investigate – suspected loss",
-    "multi_cause": "Multi-cause – investigate loss component",
-    "degraded": "Degraded data – verify first",
-    "verify_reports": "Verification-first",
-    "artifact": "Data artifact – desk review",
+    "investigate": "Investigate",
+    "multi_cause": "Several causes",
+    "degraded": "Stale data, check",
+    "verify_reports": "Verify reports first",
+    "artifact": "Likely a data error",
     "watch": "Watch",
-    "monitor": "Monitor",
+    "monitor": "Routine",
 }
 ACTION_LANES = {"investigate", "multi_cause", "degraded", "verify_reports", "artifact"}
 LEAK_PATTERNS = {"physical_leak", "leak_and_surge"}
@@ -122,19 +122,19 @@ def _headline(lane: str, pattern: str, T, R, degraded: bool) -> str:
         parts.append("Demand surge + suspected loss")
     elif pattern == "physical_leak":
         rules = (T or {}).get("rules") or {}
-        parts.append("Night-flow uplift" if rules.get("leak_nf") else "Loss-balance uplift")
+        parts.append("Night-flow uplift" if rules.get("leak_nf") else "Water-balance gap")
     elif pattern == "billing_artifact":
-        parts.append("Billing-cycle artifact")
+        parts.append("Billing batch, not a leak")
     elif pattern == "demand_surge":
         parts.append("Demand surge (loss stable)")
     elif pattern == "watch":
         parts.append("Unusual drift")
     if R and R.get("incidents_48h"):
         if lane == "verify_reports" and pattern in ("normal", "watch", "unknown", "insufficient"):
-            parts = ["Report-driven suspicion – SCADA flat"]
-        parts.append("report flood (deduplicated)" if R.get("flood") else "report cluster")
+            parts = ["Complaints, but meters look normal"]
+        parts.append("complaint flood (repeats merged)" if R.get("flood") else "complaint cluster")
     if degraded:
-        parts.append("degraded data feed")
+        parts.append("late sensor data")
     return " + ".join(parts) if parts else "No significant signal"
 
 

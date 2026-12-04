@@ -44,7 +44,7 @@ One JSON object per line on stdout and in `var/logs/app.jsonl` (rotating, 5 MB �
 
 Logs are redacted (phone numbers, e-mails, long digit runs) and never contain report free text.
 
-## Resilience demonstration (System Health → fault switches)
+## Resilience demonstration (14 System health → Break something on purpose)
 
 | Switch | Expected behaviour | Problem statement §10 |
 |---|---|---|

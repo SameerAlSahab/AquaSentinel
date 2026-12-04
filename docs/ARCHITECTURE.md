@@ -29,7 +29,7 @@ flowchart LR
   end
   subgraph App
     Q --> API["FastAPI /api/v1"]
-    API --> UI["Operator UI - 18 views"]
+    API --> UI["Operator UI - 15 pages"]
     UI -->|human actions| C["Case workflow + audit log"]
     C --> DB
   end

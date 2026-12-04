@@ -30,7 +30,7 @@ docker compose exec app python scripts/loadtest.py
 ```
 
 Run it after `Reset to baseline` (or after replaying B + C to test with a bigger report set). While it runs,
-the Grafana dashboard and the System Health page show request rate and p95 latency live.
+the Grafana dashboard and the 14 System health page show request rate and p95 latency live.
 
 ## Interpreting the result
 

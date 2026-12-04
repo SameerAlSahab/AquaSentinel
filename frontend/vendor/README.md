@@ -1,18 +1,15 @@
-# Optional offline front-end libraries
+# Bundled front-end libraries
 
-The UI loads Chart.js and Leaflet from this folder first and falls back to the jsDelivr CDN.
-For a venue without internet, run once while online:
+These files are included so the dashboard needs no CDN for its libraries:
 
-    bash scripts/vendor_frontend.sh        # macOS / Linux / Git Bash
-    powershell -File scripts/vendor_frontend.ps1   # Windows PowerShell
+    chart.umd.js              Chart.js 4.4.1 (MIT, see chart.LICENSE.md)
+    leaflet/leaflet.js        Leaflet 1.9.4 (BSD-2-Clause, see leaflet/LICENSE)
+    leaflet/leaflet.css
+    leaflet/images/*.png
 
-Expected files after vendoring:
+The UI loads them from here first. If they are missing it tries jsDelivr, then unpkg, then cdnjs.
+To re-download them from jsDelivr: `bash scripts/vendor_frontend.sh` (or `scripts/vendor_frontend.ps1`).
 
-    frontend/vendor/chart.umd.js
-    frontend/vendor/leaflet/leaflet.js
-    frontend/vendor/leaflet/leaflet.css
-    frontend/vendor/leaflet/images/*.png
-
-Without these files and without internet the UI still works: charts are replaced by a notice
-(every value is also shown in a table) and the map falls back to a schematic SVG. Map tiles
-(CARTO dark basemap) always need internet; DMA polygons are drawn regardless.
+Map background tiles always come from the internet. `js/tiles.js` lists the free, key-less providers
+and switches to the next one when a provider is blocked. Without any tiles the area outlines are
+still drawn on a plain grid.

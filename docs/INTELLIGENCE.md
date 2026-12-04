@@ -2,7 +2,7 @@
 
 Four distinct roles feed **one** fusion + ranking outcome. Each role reports a *score* (strength of its
 own evidence) and a *reliability* (data quality of that evidence), plus evidence lines with their source
-record and caveats. Every role can be switched off from **System Health** to show that ranking still works
+record and caveats. Every role can be switched off from **14 System health** to show that ranking still works
 and the gap is surfaced.
 
 ## Role 1 – Temporal / NRW anomaly (`intelligence/temporal.py`, `model.py`)

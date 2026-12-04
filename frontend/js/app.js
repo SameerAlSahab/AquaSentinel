@@ -1,92 +1,104 @@
-// App shell: navigation, router, top bar, degraded-mode banners, polling.
-import { api, identity, esc, $, $$, toast, openModal, closeModal, modalOpen, errorText, closeDrawer } from './ui.js';
+// App shell: numbered menu, router, top bar, banners, theme switch, polling.
+import {
+  api, identity, esc, $, $$, toast, openModal, closeModal, modalOpen, errorText, closeDrawer, getTheme, setTheme, CHECK_NAME,
+} from './ui.js';
 import { ensureChart, destroyCharts } from './charts.js';
-import * as command from './views/command.js';
-import * as intel from './views/intel.js';
-import * as ops from './views/ops.js';
-import * as platform from './views/platform.js';
+import * as today from './views/command.js';
+import * as investigate from './views/intel.js';
+import * as work from './views/ops.js';
+import * as system from './views/platform.js';
 
-const ROUTES = [
-  { group: 'Command' },
-  { id: 'dashboard', label: 'Executive Dashboard', ico: '◧', view: command.dashboard },
-  { id: 'risk', label: 'Live Risk Overview', ico: '◉', view: command.risk },
-  { id: 'queue', label: 'Investigation Queue', ico: '☰', view: command.queue },
-  { id: 'map', label: 'DMA Map', ico: '⌖', view: command.map },
-  { group: 'Intelligence' },
-  { id: 'dmas', label: 'DMA Monitoring', ico: '▤', view: intel.dmas },
-  { id: 'leaks', label: 'Leak Detection', ico: '◭', view: intel.leaks },
-  { id: 'nrw', label: 'NRW Analytics', ico: '◔', view: intel.nrw },
-  { id: 'pressure', label: 'Pressure Monitoring', ico: '◎', view: intel.pressure },
-  { id: 'reports', label: 'Citizen Complaints', ico: '✉', view: intel.reports },
-  { id: 'duplicates', label: 'Duplicate Detection', ico: '⧉', view: intel.duplicates },
-  { id: 'explain', label: 'AI Explanation Panel', ico: '✦', view: intel.explain },
-  { group: 'Operations' },
-  { id: 'cases', label: 'Case Management', ico: '▣', view: ops.cases },
-  { id: 'assign', label: 'Case Assignment', ico: '⇄', view: ops.assign },
-  { id: 'crews', label: 'Crew Management', ico: '⚒', view: ops.crews },
-  { id: 'audit', label: 'Audit History', ico: '≣', view: ops.audit },
-  { group: 'Platform' },
-  { id: 'ingest', label: 'Data Ingestion', ico: '⇩', view: platform.ingest },
-  { id: 'health', label: 'System Health', ico: '♥', view: platform.health },
-  { id: 'scenarios', label: 'Scenario Control', ico: '▶', view: platform.scenarios },
+const MENU = [
+  { group: 'Today' },
+  { id: 'overview', label: 'Overview', view: today.overview },
+  { id: 'queue', label: 'Priority queue', view: today.queue, count: 'active_items' },
+  { id: 'map', label: 'Map', view: today.map },
+  { group: 'Investigate' },
+  { id: 'areas', label: 'Areas (DMAs)', view: investigate.areas },
+  { id: 'leaks', label: 'Leak signals', view: investigate.leaks },
+  { id: 'balance', label: 'Water balance', view: investigate.balance },
+  { id: 'pressure', label: 'Pressure', view: investigate.pressure, count: 'degraded_dmas' },
+  { id: 'complaints', label: 'Complaints', view: investigate.complaints },
+  { id: 'why', label: 'Why this rank', view: investigate.why },
+  { group: 'Work' },
+  { id: 'cases', label: 'Cases', view: work.cases },
+  { id: 'crews', label: 'Crews', view: work.crews },
+  { id: 'audit', label: 'Audit log', view: work.audit },
+  { group: 'System' },
+  { id: 'intake', label: 'Data intake', view: system.intake },
+  { id: 'health', label: 'System health', view: system.health },
+  { id: 'tests', label: 'Test scenarios', view: system.tests },
 ];
-const byId = Object.fromEntries(ROUTES.filter((r) => r.id).map((r) => [r.id, r]));
+const PAGES = MENU.filter((m) => m.id);
+const byId = Object.fromEntries(PAGES.map((m) => [m.id, m]));
+// old links keep working
+const ALIASES = {
+  dashboard: ['overview'], risk: ['overview', 'tiles'], dmas: ['areas'], nrw: ['balance'], reports: ['complaints'],
+  duplicates: ['complaints', 'repeats'], explain: ['why'], assign: ['cases', 'waiting'], ingest: ['intake'], scenarios: ['tests'],
+};
 
-const state = { meta: null, runId: null, route: null, param: null, rendering: false };
+const state = { meta: null, runId: null, rendering: false };
 
-function renderNav() {
-  $('#nav').innerHTML = ROUTES.map((r) => (r.group
-    ? `<div class="nav-group">${esc(r.group)}</div>`
-    : `<a href="#/${r.id}" data-route="${r.id}"><span class="ico">${r.ico}</span><span>${esc(r.label)}</span><span class="count" data-count="${r.id}" hidden></span></a>`)).join('');
+function renderMenu() {
+  let n = 0;
+  $('#nav').innerHTML = MENU.map((m) => {
+    if (m.group) return `<div class="nav-group">${esc(m.group)}</div>`;
+    n += 1;
+    return `<a href="#/${m.id}" data-route="${m.id}"><span class="no">${String(n).padStart(2, '0')}</span><span>${esc(m.label)}</span><span class="count" data-count="${m.id}"></span></a>`;
+  }).join('');
 }
 
 function parseHash() {
-  const h = (location.hash || '#/dashboard').replace(/^#\/?/, '');
-  const [id, ...rest] = h.split('/');
-  return { id: byId[id] ? id : 'dashboard', param: rest.length ? decodeURIComponent(rest.join('/')) : null };
+  const parts = (location.hash || '#/overview').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  let [id, ...rest] = parts.length ? parts : ['overview'];
+  if (ALIASES[id]) {
+    const [target, tab] = ALIASES[id];
+    id = target;
+    if (tab && !rest.length) rest = [tab];
+  }
+  return { id: byId[id] ? id : 'overview', param: rest.length ? rest.join('/') : null };
 }
 
 export async function render() {
   const { id, param } = parseHash();
-  state.route = id;
-  state.param = param;
-  const route = byId[id];
+  const page = byId[id];
   $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === id));
-  $('#page-title').textContent = route.label;
+  $('#page-title').textContent = page.label;
+  document.title = `${page.label} – AquaSentinel`;
   destroyCharts();
   const el = $('#content');
-  if (!state.rendering) el.innerHTML = '<div class="loading">Loading…</div>';
+  if (!state.rendering) el.innerHTML = '<div class="loading">Loading</div>';
   state.rendering = true;
   try {
-    await route.view(el, param, { meta: state.meta, rerender: render, refreshMeta });
+    await page.view(el, param, { meta: state.meta, rerender: render, refreshMeta });
   } catch (err) {
-    el.innerHTML = `<div class="card"><h3>Could not load this view</h3><div class="caveat">${esc(errorText(err))}</div>
-      <div class="small dim" style="margin-top:8px">If the database is unavailable the platform serves the cached snapshot; some views need the database.</div></div>`;
+    el.innerHTML = `<div class="card"><h3>This page could not load</h3><div class="error-box">${esc(errorText(err))}</div>
+      <div class="small muted" style="margin-top:8px">If the database is down, pages that read cases or uploads wait for it. The queue, map and "Why this rank" keep working from the last saved picture.</div></div>`;
   } finally {
     state.rendering = false;
   }
 }
 
-function setPill(sel, cls, text) {
-  const p = $(sel);
-  p.className = `pill ${cls}`;
-  p.querySelector('span:last-child').textContent = text;
-}
-
 function renderBanners(m) {
   const out = [];
-  if (m.snapshot_stale) out.push(`<div class="banner critical">⛔ <b>Database unavailable</b> – read-only mode, serving the cached snapshot generated ${esc(m.generated_at || '')}. Case actions and ingest are disabled until it recovers.</div>`);
-  if (m.mode === 'fallback') out.push('<div class="banner critical">⛔ <b>Fusion layer unavailable</b> – transparent fallback ranker active; every item requires manual review. No auto-dispatch.</div>');
-  if (m.global_ingest_status && m.global_ingest_status !== 'ok') {
-    const d = (m.degraded_dmas || []).join(', ') || 'none';
-    out.push(`<div class="banner degraded">◌ <b>Ingest ${esc(m.global_ingest_status)}</b> – per-DMA degraded mode for: ${esc(d)}. Last-known readings and original timestamps retained; confidence lowered; no high-certainty claims on stale data.</div>`);
-  } else if ((m.degraded_dmas || []).length) {
-    out.push(`<div class="banner degraded">◌ <b>Degraded data</b> for ${esc(m.degraded_dmas.join(', '))} – confidence lowered for these DMAs.</div>`);
+  if (m.snapshot_stale) {
+    out.push(`<div class="banner critical">!! <b>Database is down.</b> You are looking at the last saved picture (${esc(m.generated_at || '')}). Cases and uploads are paused until it is back.</div>`);
   }
-  const down = Object.entries(m.roles || {}).filter(([, v]) => v && v.status === 'down').map(([k]) => k);
-  if (down.length) out.push(`<div class="banner warning">⚠ <b>Role(s) unavailable:</b> ${esc(down.join(', '))} – fusing the remaining roles; gaps are shown on every affected item.</div>`);
-  const activeFaults = Object.entries(m.faults || {}).filter(([, v]) => v).map(([k]) => k);
-  if (activeFaults.length) out.push(`<div class="banner info">🧪 Fault injection active: <b>${esc(activeFaults.join(', '))}</b> (System Health → Resilience).</div>`);
+  if (m.mode === 'fallback') {
+    out.push('<div class="banner critical">!! <b>The main ranking is not running.</b> A simple backup ranking is in use. Treat every item as needing a person to review it.</div>');
+  }
+  const late = (m.degraded_dmas || []).join(', ');
+  if (m.global_ingest_status && m.global_ingest_status !== 'ok') {
+    out.push(`<div class="banner stale">◌ <b>Some data is late</b> (${esc(late || 'see Pressure')}). We keep the last good readings with their original times, lower our confidence, and ask a person to check before acting.</div>`);
+  } else if (late) {
+    out.push(`<div class="banner stale">◌ <b>Stale or estimated data</b> for ${esc(late)}. Confidence is lowered for these areas.</div>`);
+  }
+  const down = Object.entries(m.roles || {}).filter(([, v]) => v && v.status === 'down').map(([k]) => CHECK_NAME[k] || k);
+  if (down.length) {
+    out.push(`<div class="banner warning"><b>Not running:</b> ${esc(down.join(', '))}. The ranking uses the other checks, and every affected item says what is missing.</div>`);
+  }
+  const tests = Object.entries(m.faults || {}).filter(([, v]) => v).map(([k]) => k);
+  if (tests.length) out.push(`<div class="banner info">Test switches on: ${esc(tests.join(', '))} — turn them off in <a href="#/health">System health</a>.</div>`);
   $('#banners').innerHTML = out.join('');
 }
 
@@ -94,65 +106,81 @@ async function refreshMeta() {
   try {
     const m = await api.get('/api/v1/meta');
     state.meta = m;
-    $('#clock-utc').textContent = (m.data_clock || '—').replace('T', ' ');
+    $('#clock-utc').textContent = m.data_clock ? `${m.data_clock.replace('T', ' ')}` : '—';
     $('#clock-local').textContent = (m.data_clock_local || '—').replace(' BST', '');
-    setPill('#pill-ingest', m.global_ingest_status === 'ok' ? '' : 'warn', `ingest: ${m.global_ingest_status}`);
-    setPill('#pill-mode', m.snapshot_stale || m.mode === 'fallback' ? 'bad' : '', m.snapshot_stale ? 'DB: read-only' : `fusion: ${m.mode}`);
+    const data = $('#pill-data');
+    data.textContent = `■ data: ${m.global_ingest_status === 'ok' ? 'ok' : 'late'}`;
+    data.className = `pill ${m.global_ingest_status === 'ok' ? '' : 'warn'}`;
+    const rank = $('#pill-rank');
+    rank.textContent = `■ ranking: ${m.snapshot_stale ? 'read-only' : m.mode === 'fallback' ? 'backup' : 'normal'}`;
+    rank.className = `pill ${m.snapshot_stale || m.mode === 'fallback' ? 'bad' : ''}`;
     renderBanners(m);
     const s = m.summary || {};
-    const setCount = (id, n) => { const c = document.querySelector(`[data-count="${id}"]`); if (!c) return; c.hidden = !n; c.textContent = n; };
-    setCount('queue', s.active_items);
-    setCount('pressure', s.degraded_dmas);
+    PAGES.filter((p) => p.count).forEach((p) => {
+      const c = document.querySelector(`[data-count="${p.id}"]`);
+      if (c) c.textContent = s[p.count] ? `[${s[p.count]}]` : '';
+    });
     const changed = state.runId && m.run_id !== state.runId;
     state.runId = m.run_id;
     return changed;
-  } catch (err) {
-    setPill('#pill-mode', 'bad', 'API unreachable');
+  } catch {
+    const rank = $('#pill-rank');
+    rank.textContent = '■ server: unreachable';
+    rank.className = 'pill bad';
     return false;
   }
 }
 
-function userIsBusy() {
+function busy() {
   const a = document.activeElement;
   return modalOpen() || (a && ['INPUT', 'TEXTAREA', 'SELECT'].includes(a.tagName));
 }
 
 async function poll() {
   const changed = await refreshMeta();
-  if (changed && !userIsBusy() && !state.rendering) {
+  if (changed && !busy() && !state.rendering) {
     state.rendering = true;
     try { await render(); } finally { state.rendering = false; }
   }
 }
 
-function openSettings() {
-  const m = openModal(`<h2>Operator identity</h2>
-    <div class="small dim" style="margin-bottom:12px">Recorded as the actor on every case action and audit entry. Use synthetic names only.</div>
-    <div class="field"><label>Name</label><input class="input" id="set-actor" value="${esc(identity.actor)}"></div>
-    <div class="field"><label>Role</label><select class="input" id="set-role">
-      ${['coordinator', 'crew_lead', 'nrw_analyst', 'supervisor'].map((r) => `<option ${r === identity.role ? 'selected' : ''}>${r}</option>`).join('')}
+function themeButton() { $('#btn-theme').textContent = getTheme() === 'dark' ? 'Light' : 'Dark'; }
+
+function openMe() {
+  const m = openModal(`<h2>Who is using this screen</h2>
+    <div class="small muted" style="margin-bottom:12px">Your name and role are written into the audit log with every action you take. Use made-up names in demos.</div>
+    <div class="field"><label>Name</label><input class="input" id="me-name" value="${esc(identity.actor)}"></div>
+    <div class="field"><label>Role</label><select class="input" id="me-role">
+      ${[['coordinator', 'Coordinator (ranks and assigns)'], ['crew_lead', 'Crew lead (accepts and works the job)'], ['nrw_analyst', 'NRW analyst (checks data problems)'], ['supervisor', 'Supervisor (handles escalations)']]
+    .map(([v, t]) => `<option value="${v}" ${v === identity.role ? 'selected' : ''}>${esc(t)}</option>`).join('')}
     </select></div>
-    <div class="field"><label>Admin token (only if the server sets ADMIN_TOKEN)</label><input class="input" id="set-token" type="password" value="${esc(identity.token)}"></div>
-    <div class="flex"><button class="btn primary" id="set-save">Save</button><button class="btn" data-close>Cancel</button></div>`);
-  $('#set-save', m).addEventListener('click', () => {
-    identity.actor = $('#set-actor', m).value.trim() || 'operator';
-    identity.role = $('#set-role', m).value;
-    identity.token = $('#set-token', m).value.trim();
+    <div class="field"><label>Admin token (only if the server was started with ADMIN_TOKEN)</label><input class="input" id="me-token" type="password" value="${esc(identity.token)}"></div>
+    <div class="flex"><button class="btn primary" id="me-save">Save</button><button class="btn" data-close>Cancel</button></div>`);
+  $('#me-save', m).addEventListener('click', () => {
+    identity.actor = $('#me-name', m).value.trim() || 'operator';
+    identity.role = $('#me-role', m).value;
+    identity.token = $('#me-token', m).value.trim();
     closeModal();
-    toast(`Acting as ${identity.actor} (${identity.role})`, 'ok');
+    toast(`Working as ${identity.actor} (${identity.role.replace(/_/g, ' ')})`);
   });
 }
 
 async function boot() {
-  renderNav();
+  renderMenu();
+  themeButton();
   $('#modal-back').addEventListener('click', closeModal);
   $('#drawer-back').addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
-  $('#btn-settings').addEventListener('click', openSettings);
+  $('#btn-me').addEventListener('click', openMe);
+  $('#btn-theme').addEventListener('click', () => {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    themeButton();
+    render();
+  });
   $('#btn-refresh').addEventListener('click', async () => {
     try {
       const r = await api.post('/api/v1/fusion/run');
-      toast(`Fusion re-run ${r.run_id} · ${r.duration_ms} ms · mode ${r.mode}`, 'ok');
+      toast(`Recalculated in ${r.duration_ms} ms`);
       await refreshMeta();
       await render();
     } catch (err) { toast(errorText(err), 'error'); }

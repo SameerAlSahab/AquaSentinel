@@ -148,12 +148,12 @@
   <text class="s" x="878" y="186">optional X-Admin-Token on writes</text>
 
   <rect class="app" x="866" y="208" width="298" height="128" rx="8"/>
-  <text class="t" x="878" y="230">Operator UI (18 views)</text>
-  <text class="s" x="878" y="250">dashboard · risk · queue · map</text>
-  <text class="s" x="878" y="266">DMA · leak · NRW · pressure · reports</text>
-  <text class="s" x="878" y="282">duplicates · AI explanation panel</text>
-  <text class="s" x="878" y="298">cases · assignment · crews · audit</text>
-  <text class="s" x="878" y="314">ingest · system health · scenarios</text>
+  <text class="t" x="878" y="230">Operator UI (15 pages, light/dark)</text>
+  <text class="s" x="878" y="250">overview · priority queue · map</text>
+  <text class="s" x="878" y="266">areas · leak signals · water balance</text>
+  <text class="s" x="878" y="282">pressure · complaints · why this rank</text>
+  <text class="s" x="878" y="298">cases · crews · audit log</text>
+  <text class="s" x="878" y="314">data intake · system health · tests</text>
   <text class="s" x="878" y="330">degraded-mode banners per DMA</text>
 
   <rect class="app" x="866" y="352" width="298" height="104" rx="8"/>
