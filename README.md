@@ -278,10 +278,4 @@ data/Data_Pack/      organiser data
 - Single process by design (SQLite and an in-memory snapshot), so it is not horizontally scaled.
 - Docker Compose and plain Python are supported launch methods. There are no Kubernetes manifests.
 
-## Team
 
-Built by **Team <your team name>** for NSUCEC NeuraHack 2026.
-
-- <member 1> · <member 2> · <member 3>
-
-Repository: https://github.com/SameerAlSahab/AquaSentinel
